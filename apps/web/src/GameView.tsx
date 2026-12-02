@@ -33,6 +33,7 @@ import {
 } from "./render/environment";
 import { attachBindings } from "./input/bindings";
 import { portalIntent } from "./input/intents";
+import { latinKey } from "./input/latin-key";
 import { isTextEntry } from "./input/text-entry";
 import { ALL_SFX, CORE_SFX, playSfx, preloadSfx, setAmbient, stopAmbient } from "./audio/sfx";
 import { setMusic, setMusicDead, stopMusic } from "./audio/music";
@@ -1041,7 +1042,7 @@ export function GameView({
         return;
       }
       if (deadRef.current) return;
-      const k = ev.key.toLowerCase();
+      const k = latinKey(ev).toLowerCase();
       const kb = keybindsRef.current;
       // The overlay map must not walk the browser's focus ring (default Tab).
       if (k === kb.overlayMap && k !== "") {

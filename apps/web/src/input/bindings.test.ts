@@ -1067,6 +1067,19 @@ describe("attachBindings control modes", () => {
     expect(kinds()).toEqual(["moveDir"]);
   });
 
+  it("WASD mode: W on a Russian layout (types ц) still walks, and its release stops", () => {
+    attach("wasd", [ATTACK, null, null, null, null, null, null, null]);
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "ц", code: "KeyW" }));
+    window.dispatchEvent(new KeyboardEvent("keyup", { key: "ц", code: "KeyW" }));
+    expect(kinds()).toEqual(["moveDir", "stop"]);
+  });
+
+  it("mouse mode: W on a Russian layout fires its skill", () => {
+    attach("mouse", [null, ATTACK, null, null, null, MOVE_SOCKET, null, null]);
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "ц", code: "KeyW" }));
+    expect(kinds()).toEqual(["useSkill"]);
+  });
+
   it("both modes: 1 drinks the life flask", () => {
     attach("wasd", [ATTACK, null, null, null, null, null, null, null]);
     key("1");

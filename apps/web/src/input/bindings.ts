@@ -1,6 +1,7 @@
 import type { Intent, ShopId, Snapshot, SnapshotEntity, SpawnKind, ToWorker } from "@exiled/protocol";
 import { toNumber } from "@exiled/fixed-point";
 import { isTextEntry } from "./text-entry";
+import { latinKey } from "./latin-key";
 import { dodgeIntent, heldToMoveIntent, keyToIntent, pointerToWorld } from "./intents";
 import type { AbstractMesh, Node, Scene } from "@babylonjs/core";
 import { DEFAULT_KEYBINDS, MOVE_SOCKET, type ControlMode, type Keybinds } from "../settings";
@@ -433,7 +434,9 @@ export function attachBindings(
       worker.postMessage({ type: "spawn", what: spawn } satisfies ToWorker);
       return;
     }
-    const k = e.key.toLowerCase();
+    // On a non-Latin layout, the Latin letter of the physical key: see latin-key.ts.
+    const key = latinKey(e);
+    const k = key.toLowerCase();
     // NO `r` HERE. It used to be "lab respawn", from when this was a greybox
     // arena with nothing durable in it. `reset` rebuilds the worker's core as
     // `new WorkerCore(42)` — no characterId, no hydrate — so it does not respawn
@@ -478,11 +481,11 @@ export function attachBindings(
     }
     // The skill is resolved first only to know WHICH plane to aim at; keyToIntent
     // resolves it again for the intent itself (a bar lookup, not work worth saving).
-    const keySkill = skillForKey?.(e.key);
-    const intent = keyToIntent(e.key, aimAt(keySkill ? aimHeightFor(keySkill) : AIM_HEIGHT), skillForKey, binds());
+    const keySkill = skillForKey?.(key);
+    const intent = keyToIntent(key, aimAt(keySkill ? aimHeightFor(keySkill) : AIM_HEIGHT), skillForKey, binds());
     if (!intent) return;
     if (intent.kind === "useSkill") {
-      skillKeysHeld.set(e.code || e.key, e.key);
+      skillKeysHeld.set(e.code || key, key);
       if (lastScreen && approachToAttack(intent.skillId, lastScreen.x, lastScreen.y)) return;
       pendingAttack = null;
     }
@@ -491,8 +494,9 @@ export function attachBindings(
 
   function onKeyUp(e: KeyboardEvent) {
     shiftHeld = e.shiftKey;
-    skillKeysHeld.delete(e.code || e.key);
-    const k = e.key.toLowerCase();
+    const key = latinKey(e);
+    skillKeysHeld.delete(e.code || key);
+    const k = key.toLowerCase();
     // Membership is the held list itself, not the current binds: a key rebound
     // mid-hold must still release the movement it started.
     const i = held.indexOf(k);

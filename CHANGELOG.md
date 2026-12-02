@@ -10,6 +10,12 @@ writes `apps/web/src/news.generated.ts`, and a test fails if the two disagree.
 
 ## [Unreleased]
 
+### Fixed
+
+- Movement, skill and hotkeys work with a non-Latin keyboard layout (Russian,
+  Greek and others) active: a letter key acts as the key it sits on, instead of
+  the game ignoring the keyboard until the layout is switched to English.
+
 ## [0.8.0] - 2026-11-16
 
 ### Fixed
