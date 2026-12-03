@@ -331,6 +331,19 @@ export function hideoutFootprints(moved?: Readonly<Record<string, PiecePlacement
   return out;
 }
 
+/** The table whose top covers world (x, z) where content stands it, if any. */
+export function defaultTableAt(x: number, z: number): string | undefined {
+  for (const d of HIDEOUT_DECOR) {
+    if (d.kind !== "table") continue;
+    const [c, s] = defaultTrig(d);
+    const dx = x - d.x, dz = z - d.z;
+    // The inverse of decorDiscs's turn: world offset back to the table's own frame.
+    const lx = dx * c - dz * s, lz = dx * s + dz * c;
+    if (Math.abs(lx) <= TABLE_HALF.x * (d.scale?.x ?? 1) && Math.abs(lz) <= TABLE_HALF.z * (d.scale?.z ?? 1)) return d.id;
+  }
+  return undefined;
+}
+
 /** The discs one piece stands on where content puts it. */
 export function defaultDiscs(d: Decor): { x: number; z: number; r: number }[] {
   return decorDiscs(d, d.x, d.z, defaultTrig(d));

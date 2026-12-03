@@ -1,7 +1,7 @@
 import type { Intent, ShopId, Snapshot, SnapshotEntity, SpawnKind, ToWorker } from "@exiled/protocol";
 import { toNumber } from "@exiled/fixed-point";
 import { isTextEntry } from "./text-entry";
-import { latinKey } from "./latin-key";
+import { boundKey } from "./latin-key";
 import { dodgeIntent, heldToMoveIntent, keyToIntent, pointerToWorld } from "./intents";
 import type { AbstractMesh, Node, Scene } from "@babylonjs/core";
 import { DEFAULT_KEYBINDS, MOVE_SOCKET, type ControlMode, type Keybinds } from "../settings";
@@ -282,6 +282,7 @@ export function attachBindings(
 
   const binds = () => keybinds?.() ?? DEFAULT_KEYBINDS;
   const isMoveKey = (k: string) => MOVE_ACTIONS.some((a) => binds()[a] === k && k !== "");
+  const isBound = (k: string) => k !== "" && Object.values(binds()).includes(k);
 
   /**
    * Where the cursor points, in RAW world floats (sim x, sim y = Babylon z).
@@ -434,8 +435,8 @@ export function attachBindings(
       worker.postMessage({ type: "spawn", what: spawn } satisfies ToWorker);
       return;
     }
-    // On a non-Latin layout, the Latin letter of the physical key: see latin-key.ts.
-    const key = latinKey(e);
+    // The Latin letter of the physical key, unless a saved bind names the typed one: see latin-key.ts.
+    const key = boundKey(e, isBound);
     const k = key.toLowerCase();
     // NO `r` HERE. It used to be "lab respawn", from when this was a greybox
     // arena with nothing durable in it. `reset` rebuilds the worker's core as
@@ -494,7 +495,7 @@ export function attachBindings(
 
   function onKeyUp(e: KeyboardEvent) {
     shiftHeld = e.shiftKey;
-    const key = latinKey(e);
+    const key = boundKey(e, isBound);
     skillKeysHeld.delete(e.code || key);
     const k = key.toLowerCase();
     // Membership is the held list itself, not the current binds: a key rebound

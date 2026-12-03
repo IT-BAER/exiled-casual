@@ -10,11 +10,50 @@ writes `apps/web/src/news.generated.ts`, and a test fails if the two disagree.
 
 ## [Unreleased]
 
+### Changed
+
+- The hideout's shop tables run down the room, with Maren and Varkis behind
+  them facing you, and Varkis no longer stands under the mana orb. The map on
+  Maren's Atlas table is sharper.
+- Maren and Varkis turn their heads to you only while you stand at their table
+  or have their window open.
+- Maren's hair is a natural ginger instead of dark auburn.
+- Every loot label on the ground is about as large as a Waystone's. The tier
+  still shows in its colour and frame.
+- After you press Activate, the first-map step says Enter a portal and the Map
+  Device stops beckoning.
+- The hideout loading screen is repainted in the style of the other loading
+  screens. The loading frame is blackened iron that shows all four corners on
+  any screen shape.
+- The character select screen lights your character with the hall's fire
+  instead of a grey wash.
+
 ### Fixed
 
 - Movement, skill and hotkeys work with a non-Latin keyboard layout (Russian,
   Greek and others) active: a letter key acts as the key it sits on, instead of
   the game ignoring the keyboard until the layout is switched to English.
+- On an AZERTY keyboard the number row drinks flasks without Shift, instead of
+  typing "&" and "é" that no bind matched. A key you bound before this update,
+  on AZERTY or a non-Latin layout, keeps its action.
+- A keeper you moved in Edit Hideout goes back behind his table if this update
+  put the table where you had left him.
+- On a first visit, the loading screen no longer freezes for several seconds
+  at a time while the game prepares its graphics.
+- G picks up the nearest item that fits in your bag, so a full bag no longer
+  refuses a stackable scroll that lies next to a bigger item.
+- The death recap lists each source's damage per element, so it agrees with
+  the tip.
+- Frozen, shocked and electrocuted monsters show their status icon instead of
+  a missing image.
+- Loot beams lose their black dotted outline.
+- On the coast, ledge and dune stones stay off the sand you walk on, so you no
+  longer stand half inside a rock.
+- You can no longer stand inside the corner of a hideout table.
+- Mouse or WASD movement chosen in Options from the main menu applies to the
+  selected character, instead of only showing its key map.
+- Menu backdrops, the Atlas and the loading screens are no longer stretched and
+  blurred on 1440p screens.
 
 ## [0.8.0] - 2026-11-16
 

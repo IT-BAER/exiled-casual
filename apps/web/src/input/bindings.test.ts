@@ -1030,11 +1030,10 @@ describe("attachBindings control modes", () => {
   let worker: { postMessage: ReturnType<typeof vi.fn> };
   let b: ReturnType<typeof attachBindings>;
 
-  function attach(mode: ControlMode, bar: (string | null)[], scene: Scene = fakeScene()) {
+  function attach(mode: ControlMode, bar: (string | null)[], scene: Scene = fakeScene(), binds = DEFAULT_KEYBINDS_BY_MODE[mode]) {
     canvas = document.createElement("canvas");
     document.body.appendChild(canvas);
     worker = { postMessage: vi.fn() };
-    const binds = DEFAULT_KEYBINDS_BY_MODE[mode];
     b = attachBindings(
       canvas, worker as unknown as Worker, scene,
       undefined, undefined, undefined, undefined,
@@ -1084,6 +1083,27 @@ describe("attachBindings control modes", () => {
     attach("wasd", [ATTACK, null, null, null, null, null, null, null]);
     key("1");
     expect(kinds()).toEqual(["useFlask"]);
+  });
+
+  it("both modes: the 1 key on AZERTY (types &) drinks the life flask", () => {
+    attach("wasd", [ATTACK, null, null, null, null, null, null, null]);
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "&", code: "Digit1" }));
+    expect(kinds()).toEqual(["useFlask"]);
+  });
+
+  it("a flask bound to & before the number row read as digits still drinks on AZERTY", () => {
+    attach("wasd", [ATTACK, null, null, null, null, null, null, null], fakeScene(),
+      { ...DEFAULT_KEYBINDS_BY_MODE.wasd, flaskMana: "&" });
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "&", code: "Digit1" }));
+    expect(worker.postMessage.mock.calls.map((c) => c[0]?.intent)).toEqual([{ kind: "useFlask", slot: "mana" }]);
+  });
+
+  it("a move key saved as ц keeps its bind on a Russian layout, and its release stops", () => {
+    attach("wasd", [ATTACK, null, null, null, null, null, null, null], fakeScene(),
+      { ...DEFAULT_KEYBINDS_BY_MODE.wasd, moveDown: "ц" });
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "ц", code: "KeyW" }));
+    window.dispatchEvent(new KeyboardEvent("keyup", { key: "ц", code: "KeyW" }));
+    expect(worker.postMessage.mock.calls.map((c) => c[0]?.intent)).toEqual([{ kind: "moveDir", dx: 1, dy: -1 }, { kind: "stop" }]);
   });
 
   it("WASD mode: a left click on the ground attacks and does not walk", () => {

@@ -28,8 +28,17 @@ describe("latinKey", () => {
     expect(latinKey({ key: "?", code: "KeyM" })).toBe("?");
   });
 
+  it("an AZERTY number row key without Shift acts as its digit", () => {
+    expect(latinKey({ key: "&", code: "Digit1", shiftKey: false })).toBe("1");
+    expect(latinKey({ key: "é", code: "Digit2", shiftKey: false })).toBe("2");
+  });
+
+  it("a number row key with Shift or AltGr keeps what it types", () => {
+    expect(latinKey({ key: "!", code: "Digit1", shiftKey: true })).toBe("!");
+    expect(latinKey({ key: "~", code: "Digit2", shiftKey: false, ctrlKey: true, altKey: true })).toBe("~");
+  });
+
   it("digits, punctuation and named keys are left alone", () => {
-    expect(latinKey({ key: "!", code: "Digit1" })).toBe("!");
     expect(latinKey({ key: "1", code: "Digit1" })).toBe("1");
     expect(latinKey({ key: " ", code: "Space" })).toBe(" ");
     expect(latinKey({ key: "Tab", code: "Tab" })).toBe("Tab");

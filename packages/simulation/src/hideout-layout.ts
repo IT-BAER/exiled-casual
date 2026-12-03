@@ -1,6 +1,6 @@
 import { fp, toNumber, type Fixed } from "@exiled/fixed-point";
 import {
-  HIDEOUT_FLOOR, HIDEOUT_SERVICES, HIDEOUT_SERVICE_IDS, ROT_STEP, decorById, yawToRot,
+  HIDEOUT_FLOOR, HIDEOUT_SERVICES, HIDEOUT_SERVICE_IDS, ROT_STEP, decorById, defaultTableAt, yawToRot,
   type HideoutServiceId, type PiecePlacement,
 } from "@exiled/content-runtime";
 import type { World } from "./ecs";
@@ -97,6 +97,9 @@ export function onHideoutFloor(x: Fixed, y: Fixed): boolean {
  * A saved layout, proven rather than trusted: known ids only, integer coordinates
  * on the floor, a whole rotation step, one entry per id, sorted. A hand-edited
  * save or a piece content has since dropped loses that entry, never the load.
+ *
+ * A keeper saved where a table now stands by default (content moved the table
+ * under him) goes back to his own spot. A table the player moved is his choice.
  */
 export function sanitizeLayout(raw: unknown): HideoutPieceC[] {
   if (!Array.isArray(raw)) return [];
@@ -107,6 +110,11 @@ export function sanitizeLayout(raw: unknown): HideoutPieceC[] {
     if (!Number.isInteger(p.x) || !Number.isInteger(p.y) || !Number.isInteger(p.rot)) continue;
     if (p.rot! % ROT_STEP !== 0 || !onHideoutFloor(p.x!, p.y!)) continue;
     byId.set(p.id, { id: p.id, x: p.x!, y: p.y!, rot: ((p.rot! % 360) + 360) % 360 });
+  }
+  for (const p of byId.values()) {
+    if (!isServiceId(p.id)) continue;
+    const table = defaultTableAt(toNumber(p.x), toNumber(p.y));
+    if (table !== undefined && !byId.has(table)) byId.delete(p.id);
   }
   return [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }

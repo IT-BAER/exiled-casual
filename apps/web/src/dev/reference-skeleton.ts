@@ -175,6 +175,8 @@ export async function showReference(scene: Scene, subject: () => TransformNode |
   let t = 0;
   const a = new Vector3(), b = new Vector3(), dir = new Vector3();
   if (opts.retarget) {
+    // retarget.ts lives on the anim work's branch, not on main yet; DEV-only, so main typechecks without it.
+    // @ts-ignore
     const rt = await import("../render/retarget");
     const host = subject();
     const pivot = host?.getDescendants(false).find((d): d is TransformNode => d instanceof TransformNode && rt.BINDS.has(d)) ?? null;

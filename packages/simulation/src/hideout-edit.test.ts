@@ -156,6 +156,31 @@ describe("Edit Hideout", () => {
     expect(layout(h)).toEqual([good]);
   });
 
+  it("a saved keeper spot that a table now stands on by default goes back to the keeper's own", async () => {
+    const counter = decorById("vendor-counter")!;
+    const onTop = { x: fp(counter.x), y: fp(counter.z), rot: 180 };
+    const elsewhere = { id: "cartographer", x: fp(at(-3, 0.5).x), y: fp(at(-3, 0.5).z), rot: 180 };
+    const load = async (pieces: unknown[]) => {
+      const state = persistSnapshot(hideout().world)!;
+      state.hideoutLayout = pieces as typeof state.hideoutLayout;
+      const kv = new MemoryKv();
+      await kv.save(JSON.stringify(state));
+      const h = hideout();
+      await loadInto(kv, h.world);
+      idle(h, 1);
+      return h;
+    };
+
+    const h = await load([{ id: "vendor", ...onTop }, elsewhere]);
+    expect(layout(h)).toEqual([elsewhere]);
+    const v = HIDEOUT_SERVICES.vendor;
+    expect(posOf(h, "vendor")).toEqual({ x: fp(v.x), y: fp(v.z) });
+
+    // The player moved the counter too: both spots are his, so both stay.
+    const movedCounter = { id: "vendor-counter", x: fp(at(3, -3).x), y: fp(at(3, -3).z), rot: 45 };
+    expect(layout(await load([{ id: "vendor", ...onTop }, movedCounter]))).toEqual([{ id: "vendor", ...onTop }, movedCounter]);
+  });
+
   it("resets every piece, and a player the furniture comes back onto is put on the arrival spot", () => {
     const g = hideout();
     const crate = decorById("crate-carto")!;

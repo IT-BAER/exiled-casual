@@ -64,6 +64,7 @@ import { CLASS_LOOKS, SKILL_LOOKS } from "./render/skills";
 import { warmBossFx } from "./render/boss-fx";
 import { warmEntityLooks, warmProjectiles } from "./render/meshes";
 import { paceShaderLinks } from "./render/link-pacing";
+import { paceMrtFirstDraws } from "./render/mrt-pacing";
 import { Minimap } from "./hud/Minimap";
 import { BuffBar } from "./hud/BuffBar";
 import { DebugStats } from "./hud/DebugStats";
@@ -511,6 +512,8 @@ export function GameView({
     });
     // Before any material: first-visit shader finalizes in link order, one wait per task (render/link-pacing.ts).
     const links = paceShaderLinks(engine);
+    // Under the plate, one program's first prepass draw per frame (render/mrt-pacing.ts).
+    paceMrtFirstDraws(engine, () => plateUp);
     // A lost GL context (GPU reset, driver update, too many live contexts) leaves
     // a dead canvas. We skip Babylon's in-place restore on purpose (the scene
     // rebuilds cleanly from a reload, and the restore machinery is bookkeeping on

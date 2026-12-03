@@ -5,7 +5,7 @@ export { BIOMES, MAP_BASES, mapBase, biomeOf } from "./maps.js";
 export { CLASSES, CLASS_LIST, characterClass } from "./classes.js";
 export {
   HIDEOUT_DECOR, HIDEOUT_FLOOR, HIDEOUT_SERVICES, HIDEOUT_SERVICE_IDS, SCREEN_SQUARE, ROT_STEP,
-  hideoutFootprints, decorDiscs, decorById, rotTrig, yawToRot, onHideoutFloorWorld,
+  hideoutFootprints, decorDiscs, decorById, defaultTableAt, rotTrig, yawToRot, onHideoutFloorWorld,
   type Decor, type DecorKind, type DecorExtra, type DecorExtraKind, type HideoutServiceId, type PiecePlacement,
 } from "./hideout.js";
 export {
