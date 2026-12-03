@@ -9,10 +9,11 @@
  *
  * A key that already types a Latin letter is returned as typed, so AZERTY, Dvorak
  * and the like keep the letters their keycaps show, and nothing changes for them.
- * Only letter keys are remapped: digits and punctuation are left alone.
+ * Only a letter key that types a non-Latin letter is remapped: digits, and
+ * punctuation that sits on a letter key (AZERTY "," on KeyM), are left alone.
  */
 export function latinKey(e: Pick<KeyboardEvent, "key" | "code">): string {
   const letter = /^Key([A-Z])$/.exec(e.code ?? "")?.[1];
-  if (letter && e.key.length === 1 && !/^[a-z]$/i.test(e.key)) return letter.toLowerCase();
+  if (letter && /^\p{L}$/u.test(e.key) && !/\p{Script=Latin}/u.test(e.key)) return letter.toLowerCase();
   return e.key;
 }

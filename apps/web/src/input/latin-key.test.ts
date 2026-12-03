@@ -23,6 +23,11 @@ describe("latinKey", () => {
     expect(latinKey({ key: "W", code: "KeyW" })).toBe("W");
   });
 
+  it("punctuation on a letter key is left alone (AZERTY , and ? sit on KeyM)", () => {
+    expect(latinKey({ key: ",", code: "KeyM" })).toBe(",");
+    expect(latinKey({ key: "?", code: "KeyM" })).toBe("?");
+  });
+
   it("digits, punctuation and named keys are left alone", () => {
     expect(latinKey({ key: "!", code: "Digit1" })).toBe("!");
     expect(latinKey({ key: "1", code: "Digit1" })).toBe("1");
