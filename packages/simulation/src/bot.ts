@@ -133,7 +133,13 @@ export class Bot {
   private nudge: { until: number; to: Record<string, number> } | undefined;
   private backOff: { until: number; to: Record<string, number> } | undefined;
 
-  constructor(private readonly g: BotGame, private readonly collision: Collision, opts: BotOptions) {
+  // Plain fields, not parameter properties: playtest children load this with Node type stripping.
+  private readonly g: BotGame;
+  private readonly collision: Collision;
+
+  constructor(g: BotGame, collision: Collision, opts: BotOptions) {
+    this.g = g;
+    this.collision = collision;
     this.body = g.world.get<PlayerC>(g.player, "player")!.bodyRadius;
     this.attack = DEFAULT_ATTACK_BY_CLASS[g.classId]!;
     this.signature = SIGNATURE[g.classId]!;

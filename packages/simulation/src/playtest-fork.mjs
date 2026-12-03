@@ -1,5 +1,5 @@
 // One child of `campaigns()` (playtest-parallel.ts): plays a campaign per message until
-// the parent disconnects. Plain Node with --experimental-transform-types, not Vite.
+// the parent disconnects. Plain Node with --experimental-strip-types, not Vite.
 import { register } from "node:module";
 
 register("./ts-resolve-hook.mjs", import.meta.url);

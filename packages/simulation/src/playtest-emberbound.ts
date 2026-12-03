@@ -330,7 +330,13 @@ interface BotHooks {
 
 class Controller {
   private readonly pol: Policy;
-  constructor(private readonly g: Game, private readonly bot: Bot, private readonly job: Job) {
+  private readonly g: Game;
+  private readonly bot: Bot;
+  private readonly job: Job;
+  constructor(g: Game, bot: Bot, job: Job) {
+    this.g = g;
+    this.bot = bot;
+    this.job = job;
     this.pol = job.policy;
     const hooks = bot as unknown as BotHooks;
     if (!this.pol.stock) hooks.pickSkill = (p, t) => this.pickSkill(p, t);

@@ -1,5 +1,5 @@
 // One child of `runJobs()` (playtest-stalker.ts): plays one Stalker variant campaign per
-// message until the parent disconnects. Plain Node with --experimental-transform-types.
+// message until the parent disconnects. Plain Node with --experimental-strip-types.
 import { register } from "node:module";
 
 register("./ts-resolve-hook.mjs", import.meta.url);

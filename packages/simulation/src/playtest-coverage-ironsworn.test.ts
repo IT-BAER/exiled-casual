@@ -28,7 +28,7 @@ function play(jobs: readonly AnyJob[]): Promise<unknown[][]> {
   return new Promise((res, rej) => {
     if (jobs.length === 0) return res(out);
     for (let p = 0; p < Math.min(PROCS, jobs.length); p++) {
-      const child = fork(script, [], { execArgv: ["--experimental-transform-types", "--no-warnings"], stdio: ["ignore", "inherit", "inherit", "ipc"] });
+      const child = fork(script, [], { execArgv: ["--experimental-strip-types", "--no-warnings"], stdio: ["ignore", "inherit", "inherit", "ipc"] });
       child.on("message", (m: { id?: number; runs?: unknown[] }) => {
         if (m.runs) {
           out[m.id!] = m.runs;

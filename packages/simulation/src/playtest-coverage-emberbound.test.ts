@@ -132,7 +132,7 @@ function play(tasks: Task[], onResult: (task: Task, out: unknown) => void): Prom
   return new Promise((ok, fail) => {
     if (tasks.length === 0) return ok();
     for (let p = 0; p < Math.min(PROCS, tasks.length); p++) {
-      const child = fork(script, [], { execArgv: ["--experimental-transform-types", "--no-warnings"], stdio: ["ignore", "inherit", "inherit", "ipc"] });
+      const child = fork(script, [], { execArgv: ["--experimental-strip-types", "--no-warnings"], stdio: ["ignore", "inherit", "inherit", "ipc"] });
       try { setPriority(child.pid!, constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* not ours to lower */ }
       child.on("message", (m: { id?: number; out?: unknown }) => {
         if (m.out !== undefined) {

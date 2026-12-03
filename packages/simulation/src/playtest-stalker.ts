@@ -566,7 +566,7 @@ export function runJobs(jobs: readonly StalkerJob[], procs = Math.max(1, Math.mi
     if (jobs.length === 0) return resolve(out);
     for (let p = 0; p < Math.min(procs, jobs.length); p++) {
       const child = fork(script, [], {
-        execArgv: ["--experimental-transform-types", "--no-warnings"],
+        execArgv: ["--experimental-strip-types", "--no-warnings"],
         stdio: ["ignore", "inherit", "inherit", "ipc"],
       });
       try { if (child.pid) setPriority(child.pid, 10); } catch { /* priority is a courtesy, not a requirement */ }

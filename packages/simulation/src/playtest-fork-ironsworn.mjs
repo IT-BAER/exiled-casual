@@ -1,5 +1,5 @@
 // One child of the Ironsworn balance sweep (playtest-coverage-ironsworn.test.ts): plays one
-// job per message until the parent disconnects. Plain Node with --experimental-transform-types.
+// job per message until the parent disconnects. Plain Node with --experimental-strip-types.
 import { register } from "node:module";
 
 register("./ts-resolve-hook.mjs", import.meta.url);

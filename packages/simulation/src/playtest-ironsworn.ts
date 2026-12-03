@@ -216,8 +216,16 @@ function firstStepToward(have: readonly string[], goals: ReadonlySet<string>): s
 // ── The pilot ───────────────────────────────────────────────────────────────
 
 export class Pilot {
-  constructor(private readonly g: Game, private readonly bot: Bot, private readonly v: Variant,
-    private readonly collision: Collision) {}
+  private readonly g: Game;
+  private readonly bot: Bot;
+  private readonly v: Variant;
+  private readonly collision: Collision;
+  constructor(g: Game, bot: Bot, v: Variant, collision: Collision) {
+    this.g = g;
+    this.bot = bot;
+    this.v = v;
+    this.collision = collision;
+  }
 
   decide(bossDead: boolean): Command[] {
     const out = this.bot.decide(bossDead);

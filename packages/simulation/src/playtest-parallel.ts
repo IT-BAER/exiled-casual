@@ -25,7 +25,7 @@ export function campaigns(jobs: readonly CampaignJob[], procs = Math.max(1, avai
     if (jobs.length === 0) return resolve(out);
     for (let p = 0; p < Math.min(procs, jobs.length); p++) {
       const child = fork(script, [], {
-        execArgv: ["--experimental-transform-types", "--no-warnings"],
+        execArgv: ["--experimental-strip-types", "--no-warnings"],
         stdio: ["ignore", "inherit", "inherit", "ipc"],
       });
       // A child asks for work by answering: its ready message, then each result.
@@ -83,7 +83,7 @@ export function tierSweep(
     };
     for (let p = 0; p < Math.min(procs, jobs.length); p++) {
       const child = fork(script, [], {
-        execArgv: ["--experimental-transform-types", "--no-warnings"],
+        execArgv: ["--experimental-strip-types", "--no-warnings"],
         stdio: ["ignore", "inherit", "inherit", "ipc"],
       });
       kids.push(child);
