@@ -10,6 +10,8 @@ writes `apps/web/src/news.generated.ts`, and a test fails if the two disagree.
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-03
+
 ### Changed
 
 - The hideout's shop tables run down the room, with Maren and Varkis behind
