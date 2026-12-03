@@ -23,6 +23,8 @@ import { gpuRenderer } from "../gpu";
 import { playSoundPreview, type SoundPreviewCategory } from "../audio/bus";
 // hud/layout.ts imports nothing, so the menu bundle gains two numbers, not the HUD.
 import { PANEL_W } from "../hud/layout";
+// Imports nothing either: a rebind on a Russian layout must store "w", not "ц".
+import { latinKey } from "../input/latin-key";
 
 type TabId = "graphics" | "sound" | "ui" | "keybinds";
 const TABS: readonly { id: TabId; label: string }[] = [
@@ -788,7 +790,7 @@ function KeyButton({
       e.preventDefault();
       e.stopPropagation();
       setListening(false);
-      const key = e.key.toLowerCase();
+      const key = latinKey(e).toLowerCase();
       if (!UNBINDABLE.has(key) && key.length <= 24) onSet(key);
     };
     const onClickAway = () => setListening(false);
