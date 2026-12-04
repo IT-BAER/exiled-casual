@@ -10,6 +10,8 @@ writes `apps/web/src/news.generated.ts`, and a test fails if the two disagree.
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-04
+
 ### Changed
 
 - A map boss dies with a death sound of its own, and finishing a map plays a
