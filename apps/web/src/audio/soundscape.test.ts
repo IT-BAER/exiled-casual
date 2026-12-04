@@ -208,11 +208,11 @@ describe("createSoundscape", () => {
       ])).toEqual(["boss-phase-three"]);
     });
 
-    describe("the boss's death and the map's completion (behind the preview flag)", () => {
+    describe("the boss's death and the map's completion", () => {
       const boss: SnapshotEntity = { id: 3, kind: "monster", x: 0, y: 0, boss: true, bossPhase: 3, life: 1, maxLife: 400, species: "monster.mother_vhal.v1" };
-      const hear = (seq: Snapshot[], rewardCues: boolean): string[] => {
+      const hear = (seq: Snapshot[]): string[] => {
         const heard: string[] = [];
-        const s = createSoundscape({ play: (n) => heard.push(n), bossRewardCues: rewardCues });
+        const s = createSoundscape({ play: (n) => heard.push(n) });
         s.reset("swamp");
         for (const it of seq) s.observe(it);
         return heard;
@@ -223,11 +223,7 @@ describe("createSoundscape", () => {
       ];
 
       it("a boss dies with its own sting and the map completes with a chime", () => {
-        expect(hear(kill, true)).toEqual(["boss-death", "monster-death", "map-complete"]);
-      });
-
-      it("without the flag a boss dies as its species and completion is silent", () => {
-        expect(hear(kill, false)).toEqual(["monster-death-bog", "monster-death"]);
+        expect(hear(kill)).toEqual(["boss-death", "monster-death", "map-complete"]);
       });
 
       it("chimes on the edge only, never for clears an area arrived with", () => {
@@ -236,7 +232,7 @@ describe("createSoundscape", () => {
           snap({ tick: 2, completedNodes: ["n0"] }),
           snap({ tick: 3, area: "hideout", completedNodes: ["n0", "n1"] }),
           snap({ tick: 4, area: "hideout", completedNodes: ["n0", "n1"] }),
-        ], true)).toEqual([]);
+        ])).toEqual([]);
       });
     });
 

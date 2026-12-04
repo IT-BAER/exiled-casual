@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HIDEOUT_DECOR, defaultDiscs, type Decor } from "./hideout";
+import { HIDEOUT_DECOR, decorDiscs, defaultDiscs, type Decor } from "./hideout";
 
 /** `table_top` in tools/build_props.py (`build_table`): metres, before a piece's `scale`. */
 const TOP = { length: 2.2, depth: 0.95 };
@@ -43,4 +43,16 @@ describe("hideout tables", () => {
       expect(stopped.length).toBe(0);
     });
   }
+});
+
+describe("hideout decor", () => {
+  // The sim turns a piece's discs by a ROT_STEP (a table by its own literals): a bench or
+  // bookshelf drawn off that step would collide a few degrees off its mesh.
+  it("every piece collides where it is drawn", () => {
+    for (const d of HIDEOUT_DECOR) {
+      const drawn = decorDiscs(d, d.x, d.z, [Math.cos(d.yaw), Math.sin(d.yaw)]);
+      const drift = defaultDiscs(d).map((f, i) => Math.hypot(f.x - drawn[i]!.x, f.z - drawn[i]!.z));
+      expect(Math.max(0, ...drift), d.id).toBeLessThan(0.01);
+    }
+  });
 });
