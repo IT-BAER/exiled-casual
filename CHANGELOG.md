@@ -15,6 +15,10 @@ writes `apps/web/src/news.generated.ts`, and a test fails if the two disagree.
 - A map boss dies with a death sound of its own, and finishing a map plays a
   chime.
 
+### Fixed
+
+- On a first visit, the loading screen's longest pauses are shorter.
+
 ## [0.8.1] - 2026-12-03
 
 ### Changed
