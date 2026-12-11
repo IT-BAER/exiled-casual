@@ -1,6 +1,7 @@
 name: CI
 # Only a pushed release tag (tools/release.mjs, then git push --follow-tags) runs
-# CI; everyday pushes to main are checked locally. release.yml runs its own tests.
+# CI; everyday pushes to main are checked locally. Typecheck and the unit tests run in
+# release.yml on the same tag, so this workflow keeps only the checks that one lacks.
 on:
   push:
     tags: ["v*"]
@@ -16,8 +17,6 @@ jobs:
         with:
           node-version-file: .node-version
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
       - run: npm run build -w apps/web
       - run: npm run size
       - run: node tools/check_dev_surface.mjs
